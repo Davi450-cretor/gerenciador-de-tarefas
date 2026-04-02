@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Gerenciamento de Tarefas</title>
+</head>
+<body>
+    <header>
+        <h1>Gerenciamento de Tarefas</h1>
+        <nav>
+            <button onclick="showSection('gerenciar')">Gerenciar Tarefas</button>
+            <button onclick="showSection('cadastro-usuario')">Cadastro de Usuários</button>
+            <button onclick="showSection('cadastro-tarefa')">Cadastro de Tarefas</button>
+        </nav>
+    </header>
+    <main>
+        <section id="gerenciar">
+            <h2><i class="fa-solid fa-book" style="color: rgb(11, 11, 11);"></i>Tarefas</h2>
+            <div class="kanban">
+                <div class="coluna" id="col-a-fazer"><i class="fa-solid fa-clipboard-list" style="color: rgb(11, 11, 11);"></i>A Fazer</div>
+                <div class="cards"></div>
+                <div class="coluna" id="col-fazendo"><i class="fa-solid fa-hand-holding-hand" style="color: rgb(11, 11, 11);"></i>Fazendo</div>
+                <div class="cards"></div>
+                <div class="coluna" id="col-pronto"><i class="fa-solid fa-clipboard-check" style="color: rgb(11, 11, 11);"></i>Pronto</div>
+                <div class="cards"></div>
+            </div>
+        </section>
+        <section id="cadastro-usuario" style="display: none;">
+            <h2><i class="fa-solid fa-circle-user" style="color: rgb(11, 11, 11);"></i>Cadastro de Usuários</h2>
+            <form id="form-usuario">
+                <label>Nome:</label>
+                <input type="text" id="user-nome" required>
+                <label>Email:</label>
+                <input type="email" id="user-email" required title="Insira um e-mail válido">
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+        </section>
+        <section id="cadastro-tarefa" style="display: none;">
+            <h2 id="tarefa_titulo"><i class="fa-solid fa-list-check" style="color: rgb(11, 11, 11);"></i>Cadastro de Tarefas</h2>
+            <form id="form-tarefa">
+                <input type="hidden" id="">
+                <label>Descrição:</label>
+                <textarea id="task-descricao" required></textarea>
+                <label>Setor:</label>
+                <input type="text" id="task-setor">
+                <label>Usuário:</label>
+                <select id="task-usuario" required></select>
+                <label>Prioridade:</label>
+                <select id="task-prioridade" required>
+                    <option value="baixa">Baixa</option>
+                    <option value="media">Média</option>
+                    <option value="alta">Alta</option>
+                </select>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
